@@ -1,158 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Service Offline</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Offline</title>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0b1120;
-      color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      padding: 24px;
-      text-align: center;
-    }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #090d16 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
 
-    .container {
-      width: 100%;
-      max-width: 540px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 650px;
+            width: 90%;
+        }
 
-    .badge {
-      display: inline-block;
-      padding: 8px 22px;
-      border: 1px solid rgba(239, 68, 68, 0.5);
-      background: rgba(239, 68, 68, 0.08);
-      color: #ef4444;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-      box-shadow: 0 0 18px rgba(239, 68, 68, 0.14);
-    }
+        .warning-badge {
+            display: inline-block;
+            padding: 10px 24px;
+            background: rgba(239, 68, 68, 0.12);
+            border: 2px solid rgba(239, 68, 68, 0.4);
+            color: #ef4444;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.2);
+        }
 
-    h1 {
-      font-size: clamp(2rem, 5vw, 2.9rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-    }
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
 
-    .contact-box {
-      background: #111827;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 16px 32px;
-      margin-bottom: 34px;
-    }
+        .admin-contact {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 15px 25px;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
 
-    .contact-title {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      color: #9ca3af;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
+        .contact-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
 
-    .contact-links {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-    }
+        .contact-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
 
-    .contact-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #e5e7eb;
-      text-decoration: none;
-      font-size: 0.92rem;
-      transition: color 0.2s ease;
-    }
+        .contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
 
-    .contact-link:hover {
-      color: #38bdf8;
-    }
+        .contact-item svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
 
-    .divider {
-      width: 100%;
-      max-width: 380px;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.08);
-      margin-bottom: 28px;
-    }
+        .contact-item:hover {
+            color: #7dd3fc;
+            transform: translateY(-1px);
+        }
 
-    .exit-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: #ef4444;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
+        .divider {
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(239, 68, 68, 0.5) 50%, transparent 100%);
+            margin: 30px 0;
+        }
 
-    .exit-btn {
-      display: inline-block;
-      padding: 12px 34px;
-      background: #ef4444;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      border-radius: 6px;
-      box-shadow: 0 4px 18px rgba(239, 68, 68, 0.35);
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
+        p {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.6;
+            color: #ef4444;
+            text-shadow: 0 0 12px rgba(239, 68, 68, 0.3);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
 
-    .exit-btn:hover {
-      background: #dc2626;
-      transform: translateY(-1px);
-    }
-  </style>
+        .exit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            background-color: #ef4444;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .exit-btn:hover {
+            background-color: #dc2626;
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .warning-badge {
+                font-size: 1rem;
+                padding: 8px 18px;
+            }
+            h1 {
+                font-size: 2.4rem;
+            }
+            .contact-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <main class="container">
-    <div class="badge">Service Offline</div>
+    <div class="container">
+        <div class="warning-badge">Service Offline</div>
+        <h1>This Service Is</h1>
+        <h1>Currently Down</h1>
+        
+        <!-- Admin Contact Info -->
+        <div class="admin-contact">
+            <span class="contact-title">Admin Contact</span>
+            <div class="contact-links">
+                <a href="https://t.me/muzzammil1101" target="_blank" rel="noopener noreferrer" class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.128.832.941z"/></svg>
+                    @muzzammil1101
+                </a>
+            </div>
+        </div>
 
-    <h1>This Service Is<br />Currently Down</h1>
+        <div class="divider"></div>
 
-    <div class="contact-box">
-      <div class="contact-title">Admin Contact</div>
-      <div class="contact-links">
-        <a class="contact-link" href="https://t.me/muzzammil1101" target="_blank" rel="noopener noreferrer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
-          </svg>
-          @muzzammil1101
+        <p>Proceed exit to google</p>
+        <a href="https://www.google.com" class="exit-btn">
+            Exit
         </a>
-      </div>
     </div>
-
-    <div class="divider"></div>
-
-    <div class="exit-label">Proceed Exit to Google</div>
-    <a class="exit-btn" href="https://www.google.com">Exit</a>
-  </main>
 </body>
 </html>
